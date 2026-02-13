@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Pink & Unique Calculator ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Comic Sans MS', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffc3e1 50%, #ff9dcd 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #fff5fb, #ffe5f4);
+            border-radius: 40px;
+            padding: 35px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 
+                0 20px 60px rgba(255, 105, 180, 0.3),
+                0 10px 30px rgba(255, 182, 193, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 3px solid #ffb3d9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calculator::before {
+            content: '✨Cutie & Unique Calculator✨';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .display {
+            background: linear-gradient(145deg, #fff0f9, #ffffff);
+            border-radius: 25px;
+            padding: 30px 25px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            box-shadow: 
+                inset 0 4px 12px rgba(255, 105, 180, 0.15),
+                0 2px 8px rgba(255, 182, 193, 0.2);
+            border: 2px solid #ffe5f4;
+        }
+
+        .expression {
+            font-size: 28px;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .result {
+            font-size: 36px;
+            color: #ff1493;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: 700;
+            text-align: right;
+            text-shadow: 0 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 600;
+            position: relative;
+            background: linear-gradient(145deg, #fff5fb, #ffe5f4);
+            box-shadow: 
+                0 6px 15px rgba(255, 105, 180, 0.2),
+                0 2px 8px rgba(255, 182, 193, 0.15);
+            border: 2px solid #ffcceb;
+        }
+
+        button:active {
+            transform: scale(0.95);
+            box-shadow: 
+                inset 0 3px 8px rgba(255, 105, 180, 0.25);
+        }
+
+        .btn-number {
+            color: #ff69b4;
+            background: linear-gradient(145deg, #ffffff, #fff5fb);
+        }
+
+        .btn-number:hover {
+            background: linear-gradient(145deg, #fff0f9, #ffe5f4);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 20px rgba(255, 105, 180, 0.3),
+                0 4px 12px rgba(255, 182, 193, 0.2);
+        }
+
+        .btn-operator {
+            color: #ff1493;
+            font-weight: 700;
+            background: linear-gradient(145deg, #ffe5f4, #ffd6ed);
+        }
+
+        .btn-operator:hover {
+            background: linear-gradient(145deg, #ffd6ed, #ffc3e1);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .btn-function {
+            color: #ff0080;
+            font-weight: 700;
+        }
+
+        .btn-clear {
+            color: #ff0080;
+            font-size: 20px;
+            background: linear-gradient(145deg, #ffe0f0, #ffd0e8);
+        }
+
+        .btn-clear:hover {
+            background: linear-gradient(145deg, #ffc0e0, #ffb0d8);
+        }
+
+        .btn-equals {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+            font-size: 28px;
+            box-shadow: 
+                0 8px 20px rgba(255, 20, 147, 0.4),
+                0 4px 12px rgba(255, 105, 180, 0.3);
+            border: 2px solid #ff1493;
+            font-weight: 700;
+        }
+
+        .btn-equals:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 100%);
+            box-shadow: 
+                0 12px 30px rgba(255, 20, 147, 0.5),
+                0 6px 16px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-equals:active {
+            box-shadow: 
+                inset 0 4px 12px rgba(199, 21, 133, 0.6);
+        }
+
+        /* Cute sparkle effect on hover */
+        button::after {
+            content: '✨';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        button:hover::after {
+            opacity: 1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            .calculator {
+                padding: 25px;
+            }
+            
+            .calculator::before {
+                font-size: 14px;
+                padding: 6px 20px;
+            }
+            
+            .buttons {
+                gap: 12px;
+            }
+            
+            button {
+                font-size: 20px;
+            }
+            
+            .expression {
+                font-size: 24px;
+            }
+            
+            .result {
+                font-size: 30px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="expression" id="expression"></div>
+            <div class="result" id="result"></div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-function btn-clear" onclick="clearAll()">C</button>
+            <button class="btn-operator" onclick="appendOperator('÷')">÷</button>
+            <button class="btn-operator" onclick="appendOperator('×')">×</button>
+            <button class="btn-operator" onclick="appendOperator('−')">−</button>
+
+            <button class="btn-number" onclick="appendNumber('7')">7</button>
+            <button class="btn-number" onclick="appendNumber('8')">8</button>
+            <button class="btn-number" onclick="appendNumber('9')">9</button>
+            <button class="btn-operator" onclick="appendOperator('+')">+</button>
+
+            <button class="btn-number" onclick="appendNumber('4')">4</button>
+            <button class="btn-number" onclick="appendNumber('5')">5</button>
+            <button class="btn-number" onclick="appendNumber('6')">6</button>
+            <button class="btn-number" onclick="appendNumber('1')">1</button>
+
+            <button class="btn-number" onclick="appendNumber('2')">2</button>
+            <button class="btn-number" onclick="appendNumber('3')">3</button>
+            <button class="btn-number" onclick="appendNumber('0')">0</button>
+
+            <button class="btn-equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let expression = '';
+        let result = '';
+
+        // Hindi number words (0-100 aur zyada)
+        const hindiNumbers = {
+            0: 'शून्य', 1: 'एक', 2: 'दो', 3: 'तीन', 4: 'चार',
+            5: 'पाँच', 6: 'छह', 7: 'सात', 8: 'आठ', 9: 'नौ',
+            10: 'दस', 11: 'ग्यारह', 12: 'बारह', 13: 'तेरह', 14: 'चौदह',
+            15: 'पन्द्रह', 16: 'सोलह', 17: 'सत्रह', 18: 'अठारह', 19: 'उन्नीस',
+            20: 'बीस', 21: 'इक्कीस', 22: 'बाईस', 23: 'तेईस', 24: 'चौबीस',
+            25: 'पच्चीस', 26: 'छब्बीस', 27: 'सत्ताईस', 28: 'अट्ठाईस', 29: 'उनतीस',
+            30: 'तीस', 31: 'इकतीस', 32: 'बत्तीस', 33: 'तैंतीस', 34: 'चौंतीस',
+            35: 'पैंतीस', 36: 'छत्तीस', 37: 'सैंतीस', 38: 'अड़तीस', 39: 'उनतालीस',
+            40: 'चालीस', 41: 'इकतालीस', 42: 'बयालीस', 43: 'तैंतालीस', 44: 'चौवालीस',
+            45: 'पैंतालीस', 46: 'छियालीस', 47: 'सैंतालीस', 48: 'अड़तालीस', 49: 'उनचास',
+            50: 'पचास', 51: 'इक्यावन', 52: 'बावन', 53: 'तिरपन', 54: 'चौवन',
+            55: 'पचपन', 56: 'छप्पन', 57: 'सत्तावन', 58: 'अट्ठावन', 59: 'उनसठ',
+            60: 'साठ', 61: 'इकसठ', 62: 'बासठ', 63: 'तिरसठ', 64: 'चौंसठ',
+            65: 'पैंसठ', 66: 'छियासठ', 67: 'सड़सठ', 68: 'अड़सठ', 69: 'उनहत्तर',
+            70: 'सत्तर', 71: 'इकहत्तर', 72: 'बहत्तर', 73: 'तिहत्तर', 74: 'चौहत्तर',
+            75: 'पचहत्तर', 76: 'छिहत्तर', 77: 'सतहत्तर', 78: 'अठहत्तर', 79: 'उन्यासी',
+            80: 'अस्सी', 81: 'इक्यासी', 82: 'बयासी', 83: 'तिरासी', 84: 'चौरासी',
+            85: 'पचासी', 86: 'छियासी', 87: 'सत्तासी', 88: 'अट्ठासी', 89: 'नवासी',
+            90: 'नब्बे', 91: 'इक्यानवे', 92: 'बानवे', 93: 'तिरानवे', 94: 'चौरानवे',
+            95: 'पंचानवे', 96: 'छियानवे', 97: 'सत्तानवे', 98: 'अट्ठानवे', 99: 'निन्यानवे',
+            100: 'सौ'
+        };
+
+        function convertToHindi(num) {
+            if (num === null || isNaN(num)) return '';
+            
+            // Handle negative numbers
+            if (num < 0) {
+                return 'माइनस ' + convertToHindi(Math.abs(num));
+            }
+            
+            // Handle decimals
+            if (!Number.isInteger(num)) {
+                const parts = num.toFixed(2).split('.');
+                const intPart = parseInt(parts[0]);
+                const decPart = parts[1];
+                return convertToHindi(intPart) + ' दशमलव ' + decPart.split('').map(d => hindiNumbers[parseInt(d)]).join(' ');
+            }
+            
+            // Direct lookup for 0-100
+            if (hindiNumbers[num]) {
+                return hindiNumbers[num];
+            }
+            
+            // For numbers above 100
+            if (num > 100 && num < 1000) {
+                const hundreds = Math.floor(num / 100);
+                const remainder = num % 100;
+                let result = '';
+                if (hundreds === 1) {
+                    result = 'सौ';
+                } else {
+                    result = hindiNumbers[hundreds] + ' सौ';
+                }
+                if (remainder > 0) {
+                    result += ' ' + convertToHindi(remainder);
+                }
+                return result;
+            }
+            
+            if (num >= 1000 && num < 100000) {
+                const thousands = Math.floor(num / 1000);
+                const remainder = num % 1000;
+                let result = convertToHindi(thousands) + ' हज़ार';
+                if (remainder > 0) {
+                    result += ' ' + convertToHindi(remainder);
+                }
+                return result;
+            }
+            
+            if (num >= 100000) {
+                const lakhs = Math.floor(num / 100000);
+                const remainder = num % 100000;
+                let result = convertToHindi(lakhs) + ' लाख';
+                if (remainder > 0) {
+                    result += ' ' + convertToHindi(remainder);
+                }
+                return result;
+            }
+            
+            return num.toString();
+        }
+
+        function updateDisplay() {
+            document.getElementById('expression').textContent = expression || '0';
+            document.getElementById('result').textContent = result || '';
+        }
+
+        function appendNumber(num) {
+            if (expression === '0' || expression === 'Error') {
+                expression = num;
+            } else {
+                expression += num;
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            const lastChar = expression.slice(-1);
+            if ('×÷+−'.includes(lastChar)) {
+                expression = expression.slice(0, -1) + op;
+            } else {
+                expression += op;
+            }
+            updateDisplay();
+        }
+
+        function clearAll() {
+            expression = '0';
+            result = '';
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                let evalExpression = expression
+                    .replace(/×/g, '*')
+                    .replace(/÷/g, '/')
+                    .replace(/−/g, '-');
+                
+                const calculatedResult = eval(evalExpression);
+                result = convertToHindi(Math.round(calculatedResult * 100) / 100);
+                updateDisplay();
+            } catch (error) {
+                result = 'Error';
+                updateDisplay();
+            }
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
